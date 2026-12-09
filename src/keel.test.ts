@@ -7,6 +7,16 @@ test("a blank name does not print a pack", () => {
   assert.equal(writePack({ ...KEEL_BRIEF, name: "  " }), null);
 });
 
+test("publishing drafts accept sentences with or without terminal punctuation", () => {
+  for (const ending of ["", ".", "!", "?"]) {
+    const pack = writePack({ ...KEEL_BRIEF, promise: `Make a plan${ending}`, action: `Copy the pack${ending}`, audience: `Small teams${ending}` });
+    assert.ok(pack);
+    assert.doesNotMatch(pack.publish, /\.\.|!\.|\?\./);
+    assert.match(pack.publish, /Make a plan[.!?] Try this first: Copy the pack[.!?] Link:/);
+    assert.match(pack.publish, /Audience: Small teams[.!?] Link:/);
+  }
+});
+
 test("a game brief adds the left-turn check and does not keep the tool wording", () => {
   const pack = writePack({ ...KEEL_BRIEF, kind: "game", name: "Turn" });
   assert.ok(pack);
