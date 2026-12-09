@@ -73,6 +73,11 @@ function line(value: string, fallback: string) {
   return t.length > 0 ? t : fallback;
 }
 
+function sentence(value: string) {
+  const text = value.trim();
+  return /[.!?。！？]["'”’)]?$/.test(text) ? text : `${text}.`;
+}
+
 export function briefReady(brief: Brief) {
   return brief.name.trim().length > 0 && brief.promise.trim().length > 0;
 }
@@ -146,10 +151,10 @@ README, first line:
 ${promise}
 
 Share post:
-I built ${name} with Grok Build. ${promise} Try this first: ${action}. Link: [your public URL]
+I built ${name} with Grok Build. ${sentence(promise)} Try this first: ${sentence(action)} Link: [your public URL]
 
 Builders application:
-I built ${name} with Grok Build for ${audience}. Link: [your public URL]. Feedback: [add one specific thing you actually observed while building].
+I built ${name} with Grok Build. Audience: ${sentence(audience)} Link: [your public URL]. Feedback: [add one specific thing you actually observed while building].
 
 Replace the bracketed placeholders and check every claim against your actual experience before sharing or applying.`;
 
