@@ -1,7 +1,9 @@
 import { copyFileSync } from "node:fs";
 
-// Keep third-party copyright and font notices with every static build.
-copyFileSync(
-  new URL("../THIRD_PARTY_LICENSES.md", import.meta.url),
-  new URL("../dist/THIRD_PARTY_LICENSES.md", import.meta.url),
-);
+// Preserve the project's terms and original third-party notices in every static build.
+for (const name of ["LICENSE", "NOTICE", "LICENSE_SCOPE.md", "THIRD_PARTY_LICENSES.md"]) {
+  copyFileSync(
+    new URL(`../${name}`, import.meta.url),
+    new URL(`../dist/${name}`, import.meta.url),
+  );
+}

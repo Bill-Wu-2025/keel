@@ -43,7 +43,7 @@ npm run build
 
 建置會檢查原始 HTML 的 CSP、做 TypeScript 型別檢查，再檢查 `dist/` 裡每個 HTML 的 CSP。政策遺失、被移到其他元素後面、被放寬，或混入內嵌／外站腳本時，建置會失敗。這是檔案檢查，不能取代發布後的瀏覽器驗證。
 
-結果在 `dist/`。用靜態網站主機提供這個目錄即可，沒有應用後端。資源使用相對路徑，能部署在根網址或子目錄。請透過 HTTP/HTTPS 開啟，不要直接雙擊 HTML 檔案。建置會自動把 `THIRD_PARTY_LICENSES.md` 複製進成品目錄，保留函式庫與字型授權。
+結果在 `dist/`。用靜態網站主機提供這個目錄即可，沒有應用後端。資源使用相對路徑，能部署在根網址或子目錄。請透過 HTTP/HTTPS 開啟，不要直接雙擊 HTML 檔案。建置會自動把 `LICENSE`、`NOTICE`、`LICENSE_SCOPE.md` 與 `THIRD_PARTY_LICENSES.md` 複製進成品目錄，保留自有材料與第三方函式庫、字型的授權資訊。
 
 ## 怎麼使用
 
@@ -108,4 +108,8 @@ Keel 已發布在上述正式網址。2026-12-09 已獨立檢查公開 HTML、�
 
 ## 授權範圍
 
-原始交付沒有指定 Keel 自有程式的開源授權，本次也未代創作者新增或變更授權。公開展示、公開原始碼，以及授予他人重用授權，是分開的決定。第三方套件與字型的原始授權保留在 `THIRD_PARTY_LICENSES.md`。
+本專案中，維護者有權授權的自有材料採用 PolyForm Noncommercial 1.0.0（PolyForm 非商用授權 1.0.0）。在條款允許的用途內，可以使用、修改及散布，並須保留授權與必要聲明。條款另允許其列明的慈善、教育、公共研究、公共安全或健康、環保及政府機構用途，本專案保留這些原有例外。
+
+完整英文條款見 [LICENSE](LICENSE)，中文適用範圍與例外見 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)，必要聲明見 [NOTICE](NOTICE)。第三方原始授權保留在 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+
+這是公開原始碼、限制用途的授權。提交修改、採用與重新發布的流程見 [CONTRIBUTING.md](CONTRIBUTING.md)；外部副本不會自動更新維護者的正式網站。
